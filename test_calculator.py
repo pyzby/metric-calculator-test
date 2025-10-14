@@ -1,6 +1,5 @@
 import pytest
 from calculator import MetricCalculator
-
 def test_calculate_mean_basic():
     calculator = MetricCalculator()
     data = [1, 2, 3, 4, 5]
