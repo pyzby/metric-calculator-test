@@ -3,9 +3,18 @@ class MetricCalculator:
         self.results = []
     
     def calculate_mean(self, data):
-        return sum(data) / len(data)
+        if not isinstance(data, (list, tuple)) or not data:
+		return 0.0
+	return sum(data) / len(data)
     
     def calculate_accuracy(self, y_true, y_pred):
+	if (
+		not isinstance(y_true, (list, tuple))
+		or not isinstance(y_pred, (list, tuple))
+		or len(y_true) ==0
+		or len(y_true) != len(y_pred)
+	):
+		return 0.0
         correct = sum(1 for t, p in zip(y_true, y_pred) if t == p)
         return correct / len(y_true)
     
@@ -13,4 +22,4 @@ class MetricCalculator:
         self.results.append((name, value))
     
     def get_results(self):
-        return self.results
+        return list(self.results)
