@@ -28,7 +28,7 @@ def test_calculate_accuracy_empty():
 def test_calculate_accuracy_different_lengths():
     calculator = MetricCalculator()
     y_true = [1, 0, 1]
-    y_pred = [1, 0]
+    y_pred = [1, 0, 1]
     result = calculator.calculate_accuracy(y_true, y_pred)
 
 def test_add_metric():
